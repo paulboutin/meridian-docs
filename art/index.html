@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://paulboutin.github.io/meridian-docs/art/">
+<link rel="icon" href="../assets/icon.png">
+<meta name="description" content="Explore 28 works by 13 artists on Meridian’s interactive timeline and visit the original collections.">
+<title>Meridian · The art collection</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#faf5e9;background:#111517;color-scheme:dark}
+body{margin:0 auto;padding:4vh 5vw 10vh;max-width:1500px}
+header{display:flex;gap:12px;align-items:center;border-bottom:1px solid #ffffff26;padding-bottom:1.2rem}
+header img{width:39px;border-radius:10px}
+header strong{font:600 1.4rem Georgia,serif}header a{margin-left:auto}
+a{color:#f3c699;text-underline-offset:.3rem}
+h1{font:normal clamp(2.5rem,6vw,5.5rem)/1.03 Georgia,serif;letter-spacing:-.05em;margin:3.5rem 0 1rem}
+p{color:#c2c4c3;line-height:1.55;margin:0 0 1.5rem;max-width:65ch}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:2rem 0}
+select{padding:.62rem 1rem;border:1px solid #ffffff38;border-radius:10px;background:#23272a;font:inherit}
+output{margin-left:auto;color:#f3c699;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr));gap:2.6rem 1.6rem}
+article img{display:block;width:100%;height:100%;object-fit:contain}
+.plate{display:grid;aspect-ratio:1.1;background:#090c0e;overflow:hidden;border-radius:.6rem;grid-template-rows:minmax(0,1fr)}
+.plate:hover{outline:2px solid #f3c699;outline-offset:4px}
+h2{font:normal 1.48rem/1.18 Georgia,serif;margin:.4em 0}
+article p{font-size:.93rem;margin:.3rem 0}article small{display:block;color:#f3c699;letter-spacing:.09em;text-transform:uppercase;margin-top:1.3rem;font-size:.68rem}
+article a{color:#c2c4c3;font-size:.81rem}
+@media(max-width:540px){body{padding:1.4em}output{margin:0}select{width:100%}header a{font-size:.85em}}
+section{background:#1c2023;border-radius:20px;padding:clamp(14px,2.4vw,32px);margin-top:2.3rem}
+section h2{margin:0;font-size:2rem}section p{font-size:.92rem;margin:.4rem 0 1rem}
+button{background:transparent;color:inherit;font:inherit;border:1px solid #ffffff29;border-radius:25px;padding:.5em 1em;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#f3c69914;border-color:#f3c699;color:#f3c699}
+#reset{float:right}#bars{display:flex;position:relative;height:68px;align-items:end;padding:6px 0;gap:clamp(1px,.2vw,4px)}
+#band{position:absolute;width:16.6667%;top:0;bottom:0;box-sizing:border-box;border:1px solid #f3c699;border-radius:9px;background:#f3c69914}
+i{flex:1;background:#cfcbc6;border-radius:3px 3px 0 0}i.active{background:#f3b77e}
+input{width:calc(83.3333% + 16px);margin:5px calc(8.3333% - 8px) 0;cursor:pointer;accent-color:#f3b77e}
+#centuries{display:flex}#centuries button{flex:1;font-size:clamp(.68rem,2.4vw,.88rem);padding:.65em 0;color:#cfcbc6;border-color:transparent}
+#centuries button[aria-pressed=true]{color:#f3c699}
+#artists{display:flex;overflow-x:auto;gap:12px;padding:1.2rem 0 .5rem;scrollbar-width:thin}
+#artists button{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:left;align-items:center;border-radius:14px;white-space:nowrap;padding:.6em .95em .6em .6em}
+#artists img{width:46px;height:56px;object-fit:cover;border-radius:7px;grid-row:1/3}
+#artists small{color:#b5b5b5}
+</style>
+<header><img src="../assets/icon.png" alt=""><strong><a href="../" style="color:inherit;text-decoration:none">Meridian</a></strong><a href="../guide/#art">How to use Art</a></header>
+<h1>The art collection</h1>
+<p>Explore the works in Art of the Hour, from Renaissance portraits to Japanese woodblock prints. Choose a century, then tap an artist to narrow the gallery. Select any picture to enlarge it or follow the source link for the original record. This preview leaves your iPhone settings unchanged.</p>
+<section aria-label="Artist timeline">
+<button id="reset">All time</button><h2 id="era">Masters</h2><p id="summary" aria-live="polite"></p>
+<div id="bars" aria-hidden="true"><div id="band"></div></div>
+<input id="year" type="range" min="1450" max="1950" step="10" value="1750" aria-label="Artists by century">
+<div id="centuries"></div>
+<div id="artists"></div>
+</section>
+<nav><select aria-label="Collection" id="filter"><option value="">All works</option><optgroup label="Artists"><option>Arthur Rackham</option><option>Caravaggio</option><option>Caspar David Friedrich</option><option>Claude Monet</option><option>Frederic Edwin Church</option><option>J. M. W. Turner</option><option>Johannes Vermeer</option><option>John Atkinson Grimshaw</option><option>John Constable</option><option>Katsushika Hokusai</option><option>Leonardo da Vinci</option><option>Pieter Bruegel the Elder</option><option>Vincent van Gogh</option></optgroup><optgroup label="Styles &amp; periods"><option>Book illustration</option><option>Dutch Baroque</option><option>Hudson River School</option><option>Impressionism</option><option>Italian Baroque</option><option>Northern Renaissance</option><option>Post-Impressionism</option><option>Renaissance</option><option>Romanticism</option><option>Ukiyo-e</option><option>Victorian painting</option></optgroup></select><select id="setting" aria-label="Meridian backgrounds"><option value="">All backgrounds and works</option><option value="wallpaper">Clock and literary backgrounds</option></select><output>28 works</output></nav>
+<main>
+<article data-artist="Frederic Edwin Church" data-born="1826" data-died="1900" data-style="Hudson River School" data-wallpaper="wallpaper"><a class="plate" href="../assets/art/twilight.jpg"><img loading="lazy" src="../assets/art/twilight.jpg" alt="Twilight in the Wilderness"></a>
+<small>Dusk · Portrait &amp; icon</small><h2>Twilight in the Wilderness</h2><p>Frederic Edwin Church · 1860</p><a href="https://artvee.com/dl/twilight-in-the-wilderness-3/">Artvee ↗</a></article>
+<article data-artist="Johannes Vermeer" data-born="1632" data-died="1675" data-style="Dutch Baroque" data-wallpaper=""><a class="plate" href="../assets/art/pearl.jpg"><img loading="lazy" src="../assets/art/pearl.jpg" alt="Girl with a Pearl Earring"></a>
+<small>Dutch Baroque</small><h2>Girl with a Pearl Earring</h2><p>Johannes Vermeer · c. 1665</p><a href="https://artvee.com/dl/girl-with-a-pearl-earring/">Artvee ↗</a></article>
+<article data-artist="Vincent van Gogh" data-born="1853" data-died="1890" data-style="Post-Impressionism" data-wallpaper=""><a class="plate" href="../assets/art/irises.jpg"><img loading="lazy" src="../assets/art/irises.jpg" alt="Irises"></a>
+<small>Post-Impressionism</small><h2>Irises</h2><p>Vincent van Gogh · 1889</p><a href="https://artvee.com/dl/irises/">Artvee ↗</a></article>
+<article data-artist="Katsushika Hokusai" data-born="1760" data-died="1849" data-style="Ukiyo-e" data-wallpaper=""><a class="plate" href="../assets/art/wave.jpg"><img loading="lazy" src="../assets/art/wave.jpg" alt="The Great Wave off Kanagawa"></a>
+<small>Ukiyo-e</small><h2>The Great Wave off Kanagawa</h2><p>Katsushika Hokusai · c. 1830–32</p><a href="https://www.metmuseum.org/art/collection/search/45434">The Metropolitan Museum of Art ↗</a></article>
+<article data-artist="Claude Monet" data-born="1840" data-died="1926" data-style="Impressionism" data-wallpaper=""><a class="plate" href="../assets/art/parasol.jpg"><img loading="lazy" src="../assets/art/parasol.jpg" alt="Woman with a Parasol"></a>
+<small>Impressionism</small><h2>Woman with a Parasol</h2><p>Claude Monet · 1875</p><a href="https://artvee.com/dl/woman-with-a-parasol-madame-monet-and-her-son/">Artvee ↗</a></article>
+<article data-artist="Leonardo da Vinci" data-born="1452" data-died="1519" data-style="Renaissance" data-wallpaper=""><a class="plate" href="../assets/art/ermine.jpg"><img loading="lazy" src="../assets/art/ermine.jpg" alt="Lady with an Ermine"></a>
+<small>Renaissance</small><h2>Lady with an Ermine</h2><p>Leonardo da Vinci · c. 1490</p><a href="https://artvee.com/dl/lady-with-an-ermine-portrait-of-cecilia-gallerani-ca-1473-1536/">Artvee ↗</a></article>
+<article data-artist="John Atkinson Grimshaw" data-born="1836" data-died="1893" data-style="Victorian painting" data-wallpaper="wallpaper"><a class="plate" href="../assets/art/lane.jpg"><img loading="lazy" src="../assets/art/lane.jpg" alt="Lovers on a Moonlit Lane"></a>
+<small>Edgar Allan Poe</small><h2>Lovers on a Moonlit Lane</h2><p>John Atkinson Grimshaw · 1873</p><a href="https://artvee.com/dl/lovers-on-a-moonlit-lane/">Artvee ↗</a></article>
+<article data-artist="John Constable" data-born="1776" data-died="1837" data-style="Romanticism" data-wallpaper="wallpaper"><a class="plate" href="../assets/art/wivenhoe.jpg"><img loading="lazy" src="../assets/art/wivenhoe.jpg" alt="Wivenhoe Park, Essex"></a>
+<small>Jane Austen</small><h2>Wivenhoe Park, Essex</h2><p>John Constable · 1816</p><a href="https://artvee.com/dl/wivenhoe-parkessex/">Artvee ↗</a></article>
+<article data-artist="Arthur Rackham" data-born="1867" data-died="1939" data-style="Book illustration" data-wallpaper="wallpaper"><a class="plate" href="../assets/art/dream.jpg"><img loading="lazy" src="../assets/art/dream.jpg" alt="A Midsummer Night’s Dream · The Enchantment"></a>
+<small>Shakespeare</small><h2>A Midsummer Night’s Dream · The Enchantment</h2><p>Arthur Rackham · 1909</p><a href="https://artvee.com/dl/sur-la-terre-sommeillez-profondement-sur-tes-yeux-je-vais-appliquer-gentil-amant-le-remede/">Artvee ↗</a></article>
+<article data-artist="J. M. W. Turner" data-born="1775" data-died="1851" data-style="Romanticism" data-wallpaper=""><a class="plate" href="../assets/art/keelmen.jpg"><img loading="lazy" src="../assets/art/keelmen.jpg" alt="Keelmen Heaving in Coals by Moonlight"></a>
+<small>Romanticism</small><h2>Keelmen Heaving in Coals by Moonlight</h2><p>J. M. W. Turner · 1835</p><a href="https://artvee.com/dl/keelmen-heaving-in-coals-by-moonlight/">Artvee ↗</a></article>
+<article data-artist="Johannes Vermeer" data-born="1632" data-died="1675" data-style="Dutch Baroque" data-wallpaper=""><a class="plate" href="../assets/art/milkmaid.jpg"><img loading="lazy" src="../assets/art/milkmaid.jpg" alt="The Milkmaid"></a>
+<small>Dutch Baroque</small><h2>The Milkmaid</h2><p>Johannes Vermeer · c. 1660</p><a href="https://artvee.com/dl/the-milkmaid/">Artvee ↗</a></article>
+<article data-artist="Claude Monet" data-born="1840" data-died="1926" data-style="Impressionism" data-wallpaper=""><a class="plate" href="../assets/art/parliament.jpg"><img loading="lazy" src="../assets/art/parliament.jpg" alt="Houses of Parliament, London"></a>
+<small>Impressionism</small><h2>Houses of Parliament, London</h2><p>Claude Monet · 1900</p><a href="https://artvee.com/dl/houses-of-parliament-london/">Artvee ↗</a></article>
+<article data-artist="Caspar David Friedrich" data-born="1774" data-died="1840" data-style="Romanticism" data-wallpaper=""><a class="plate" href="../assets/art/abbey.jpg"><img loading="lazy" src="../assets/art/abbey.jpg" alt="The Abbey in the Oakwood"></a>
+<small>Romanticism</small><h2>The Abbey in the Oakwood</h2><p>Caspar David Friedrich · 1809–10</p><a href="https://artvee.com/dl/the-abbey-in-the-oakwood/">Artvee ↗</a></article>
+<article data-artist="Frederic Edwin Church" data-born="1826" data-died="1900" data-style="Hudson River School" data-wallpaper="wallpaper"><a class="plate" href="../assets/art/aurora.jpg"><img loading="lazy" src="../assets/art/aurora.jpg" alt="Aurora Borealis"></a>
+<small>Dusk · Landscape</small><h2>Aurora Borealis</h2><p>Frederic Edwin Church · 1865</p><a href="https://artvee.com/dl/aurora-borealis/">Artvee ↗</a></article>
+<article data-artist="Vincent van Gogh" data-born="1853" data-died="1890" data-style="Post-Impressionism" data-wallpaper=""><a class="plate" href="../assets/art/wheat.jpg"><img loading="lazy" src="../assets/art/wheat.jpg" alt="Wheat Field with Cypresses"></a>
+<small>Post-Impressionism</small><h2>Wheat Field with Cypresses</h2><p>Vincent van Gogh · 1889</p><a href="https://artvee.com/dl/wheat-field-with-cypresses/">Artvee ↗</a></article>
+<article data-artist="Katsushika Hokusai" data-born="1760" data-died="1849" data-style="Ukiyo-e" data-wallpaper=""><a class="plate" href="../assets/art/fuji.jpg"><img loading="lazy" src="../assets/art/fuji.jpg" alt="Fine Wind, Clear Morning"></a>
+<small>Ukiyo-e</small><h2>Fine Wind, Clear Morning</h2><p>Katsushika Hokusai · c. 1830–32</p><a href="https://pdimagearchive.org/images/8e4b7a45-588d-434f-9e70-ebaf04b20ddc/">Public Domain Image Archive · Rijksmuseum ↗</a></article>
+<article data-artist="John Atkinson Grimshaw" data-born="1836" data-died="1893" data-style="Victorian painting" data-wallpaper=""><a class="plate" href="../assets/art/autumn.jpg"><img loading="lazy" src="../assets/art/autumn.jpg" alt="In the Golden Glow of Autumn"></a>
+<small>Victorian painting</small><h2>In the Golden Glow of Autumn</h2><p>John Atkinson Grimshaw · 1884</p><a href="https://artvee.com/dl/in-the-golden-glow-of-autumn/">Artvee ↗</a></article>
+<article data-artist="Johannes Vermeer" data-born="1632" data-died="1675" data-style="Dutch Baroque" data-wallpaper=""><a class="plate" href="../assets/art/delft.jpg"><img loading="lazy" src="../assets/art/delft.jpg" alt="View of Delft"></a>
+<small>Dutch Baroque</small><h2>View of Delft</h2><p>Johannes Vermeer · c. 1660–61</p><a href="https://artvee.com/dl/view-of-delft/">Artvee ↗</a></article>
+<article data-artist="Leonardo da Vinci" data-born="1452" data-died="1519" data-style="Renaissance" data-wallpaper=""><a class="plate" href="../assets/art/lisa.jpg"><img loading="lazy" src="../assets/art/lisa.jpg" alt="Mona Lisa"></a>
+<small>Renaissance</small><h2>Mona Lisa</h2><p>Leonardo da Vinci · early 1500s</p><a href="https://artvee.com/dl/the-mona-lisa/">Artvee ↗</a></article>
+<article data-artist="J. M. W. Turner" data-born="1775" data-died="1851" data-style="Romanticism" data-wallpaper=""><a class="plate" href="../assets/art/venice.jpg"><img loading="lazy" src="../assets/art/venice.jpg" alt="Approach to Venice"></a>
+<small>Romanticism</small><h2>Approach to Venice</h2><p>J. M. W. Turner · 1844</p><a href="https://artvee.com/dl/approach-to-venice/">Artvee ↗</a></article>
+<article data-artist="Arthur Rackham" data-born="1867" data-died="1939" data-style="Book illustration" data-wallpaper=""><a class="plate" href="../assets/art/bottom.jpg"><img loading="lazy" src="../assets/art/bottom.jpg" alt="A Midsummer Night’s Dream · Bottom"></a>
+<small>Book illustration</small><h2>A Midsummer Night’s Dream · Bottom</h2><p>Arthur Rackham · 1909</p><a href="https://artvee.com/dl/je-chanterai-pour-quils-entendent-bien-que-je-nai-pas-peur/">Artvee ↗</a></article>
+<article data-artist="John Constable" data-born="1776" data-died="1837" data-style="Romanticism" data-wallpaper=""><a class="plate" href="../assets/art/salisbury.jpg"><img loading="lazy" src="../assets/art/salisbury.jpg" alt="Salisbury Cathedral from Lower Marsh Close"></a>
+<small>Romanticism</small><h2>Salisbury Cathedral from Lower Marsh Close</h2><p>John Constable · 1820</p><a href="https://artvee.com/dl/salisbury-cathedral-from-lower-marsh-close/">Artvee ↗</a></article>
+<article data-artist="Claude Monet" data-born="1840" data-died="1926" data-style="Impressionism" data-wallpaper=""><a class="plate" href="../assets/art/cliff.jpg"><img loading="lazy" src="../assets/art/cliff.jpg" alt="Cliff Walk at Pourville"></a>
+<small>Impressionism</small><h2>Cliff Walk at Pourville</h2><p>Claude Monet · 1882</p><a href="https://artvee.com/dl/cliff-walk-at-pourville/">Artvee ↗</a></article>
+<article data-artist="Caspar David Friedrich" data-born="1774" data-died="1840" data-style="Romanticism" data-wallpaper=""><a class="plate" href="../assets/art/moon.jpg"><img loading="lazy" src="../assets/art/moon.jpg" alt="Man and Woman Contemplating the Moon"></a>
+<small>Romanticism</small><h2>Man and Woman Contemplating the Moon</h2><p>Caspar David Friedrich · c. 1824</p><a href="https://artvee.com/dl/man-and-woman-contemplating-the-moon/">Artvee ↗</a></article>
+<article data-artist="Pieter Bruegel the Elder" data-born="1525" data-died="1569" data-style="Northern Renaissance" data-wallpaper=""><a class="plate" href="../assets/art/winter.jpg"><img loading="lazy" src="../assets/art/winter.jpg" alt="Winter Landscape with Skaters and Bird Trap"></a>
+<small>Northern Renaissance</small><h2>Winter Landscape with Skaters and Bird Trap</h2><p>Pieter Bruegel the Elder · 1560s</p><a href="https://artvee.com/dl/winterlandschaft-mit-eislaufern-und-vogelfalle/">Artvee ↗</a></article>
+<article data-artist="Caravaggio" data-born="1571" data-died="1610" data-style="Italian Baroque" data-wallpaper=""><a class="plate" href="../assets/art/jerome.jpg"><img loading="lazy" src="../assets/art/jerome.jpg" alt="Saint Jerome Writing"></a>
+<small>Italian Baroque</small><h2>Saint Jerome Writing</h2><p>Caravaggio · early 1600s</p><a href="https://artvee.com/dl/saint-jerome-writing/">Artvee ↗</a></article>
+<article data-artist="Pieter Bruegel the Elder" data-born="1525" data-died="1569" data-style="Northern Renaissance" data-wallpaper=""><a class="plate" href="../assets/art/wedding.jpg"><img loading="lazy" src="../assets/art/wedding.jpg" alt="The Peasant Wedding"></a>
+<small>Northern Renaissance</small><h2>The Peasant Wedding</h2><p>Pieter Bruegel the Elder · 1560s</p><a href="https://artvee.com/dl/die-bauernhochzeit/">Artvee ↗</a></article>
+<article data-artist="Caravaggio" data-born="1571" data-died="1610" data-style="Italian Baroque" data-wallpaper=""><a class="plate" href="../assets/art/musicians.jpg"><img loading="lazy" src="../assets/art/musicians.jpg" alt="The Musicians"></a>
+<small>Italian Baroque</small><h2>The Musicians</h2><p>Caravaggio · 1590s</p><a href="https://artvee.com/dl/the-musicians/">Artvee ↗</a></article>
+</main>
+<footer style="margin-top:4rem;border-top:1px solid #ffffff26;padding-top:1.5rem">
+<p>These public-domain works come from Artvee, the Public Domain Image Archive and The Metropolitan Museum of Art. Each image links to a larger preview, with a source link below.</p>
+<a href="../">Meridian</a> · <a href="../guide/#art">User guide</a> · <a href="../previews/">App previews</a> · <a href="../privacy/">Privacy</a>
+</footer>
+<script>
+const get=id=>document.getElementById(id);
+const filter=get('filter'),setting=get('setting'),slider=get('year');
+const works=[...document.querySelectorAll('article')];
+const artists=works.filter((a,i)=>works.findIndex(w=>w.dataset.artist===a.dataset.artist)===i)
+ .sort((a,b)=>a.dataset.born-b.dataset.born);
+const alive=(a,start,end)=>a.dataset.born<=end&&a.dataset.died>=start;
+const bins=Array.from({length:60},(_,i)=>artists.filter(a=>alive(a,1400+i*10,1409+i*10)).length);
+const bars=bins.map(n=>{
+ const bar=document.createElement('i');
+ bar.style.height=Math.max(2,n/Math.max(...bins)*66)+'px';
+ get('bars').append(bar);
+ return bar;
+});
+let center=null;
+function refresh(){
+ let n=0;
+ for(const a of works){
+  const d=a.dataset;
+  a.hidden=!!((center&&!alive(a,center-50,center+49))||(filter.value&&![d.artist,d.style].includes(filter.value))
+               ||(setting.value&&d.wallpaper!==setting.value));
+  if(!a.hidden)n++;
+ }
+ document.querySelector('output').textContent=n+(n===1?' work':' works');
+ for(const b of get('artists').children)b.setAttribute('aria-pressed',b.value===filter.value);
+}
+function explore(year){
+ center=year;
+ slider.value=year??1750;
+ const group=artists.filter(a=>!year||alive(a,year-50,year+49));
+ const range=year?(year-50)+'–'+(year+49):'All time';
+ slider.setAttribute('aria-valuetext',range);
+ get('era').textContent=year?'c. '+year:'Masters';
+ get('summary').textContent=group.length+(group.length===1?' artist':' artists')+
+  (year?' alive during '+range:' · Drag to explore a century');
+ get('band').hidden=!year;
+ get('band').style.left=(year-1450)/6+'%';
+ bars.forEach((b,i)=>b.classList.toggle('active',!!year&&1400+i*10>=year-50&&1400+i*10<year+50));
+ for(const b of get('centuries').children)b.setAttribute('aria-pressed',Number(b.value)===year);
+ const row=get('artists');
+ row.replaceChildren();
+ for(const a of group){
+  const d=a.dataset,b=document.createElement('button'),dates=document.createElement('small');
+  b.value=d.artist;
+  dates.textContent=d.born+'–'+d.died;
+  const image=a.querySelector('img').cloneNode();image.alt='';
+  b.append(image,d.artist,dates);
+  b.onclick=()=>{filter.value=filter.value===b.value?'':b.value;setting.value='';refresh()};
+  row.append(b);
+ }
+ row.scrollLeft=0;
+ filter.value=setting.value='';
+ refresh();
+}
+for(let y=1400;y<=1900;y+=100){
+ const b=document.createElement('button');
+ b.textContent=y+'s'; b.value=y+50;
+ b.onclick=()=>explore(y+50);
+ get('centuries').append(b);
+}
+slider.oninput=()=>explore(Number(slider.value));
+get('reset').onclick=()=>explore(null);
+filter.onchange=setting.onchange=e=>{
+ const value=e.target.value;
+ explore(null);
+ e.target.value=value;
+ refresh();
+};
+explore(null);
+</script></html>

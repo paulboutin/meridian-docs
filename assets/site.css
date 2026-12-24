@@ -48,7 +48,7 @@ li::marker{color:var(--accent)}
 figcaption{color:var(--muted);font-size:.91rem;line-height:1.5;margin-top:1rem}
 figcaption strong{display:block;color:var(--ink);font-size:1rem;margin-bottom:.32rem}
 .cards,.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
-.cards{border-top:1px solid var(--line);padding:2.2rem 0}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding:2.2rem 0}
 .cards h2{font-size:1.55rem}
 .cards p{color:var(--muted);margin-bottom:.6rem}
 .shots{grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin:2rem 0 3.5rem}
